@@ -11732,3 +11732,13 @@ html {
     left: -2vw;
   }
 }
+
+[data-bs-theme="dark"] .btn-outline-dark {
+  color: #fff;
+  border-color: #fff;
+}
+
+[data-bs-theme="dark"] .btn-outline-dark:hover {
+  background-color: #fff;
+  color: #000;
+}
