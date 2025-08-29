@@ -26,19 +26,16 @@
       </div>
       <button @click="$i18n.locale = 'vi'">VI</button>
       <button @click="$i18n.locale = 'en'">EN</button>
-      <button @click="isDark = !isDark">{{ isDark ? 'Light' : 'Dark' }} Mode</button>
+      <button @click="theme.toggleDark()">{{ theme.isDark ? 'Light' : 'Dark' }} Mode</button>
     </div>
   </nav>
 </template>
 
 <script setup>
-import { ref, watchEffect } from 'vue'
-const isDark = ref(false)
-
-watchEffect(() => {
-  document.documentElement.setAttribute('data-bs-theme', isDark.value ? 'dark' : 'light')
-})
+import { useThemeStore } from '../stores/theme'
+const theme = useThemeStore()
 </script>
-  <script>
+
+<script>
   export default { name: 'Navbar' }
-  </script>
+</script>
